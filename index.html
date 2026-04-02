@@ -4,26 +4,30 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>景觀丸藝 Verdant Wanderlust</title>
-  <meta name="description" content="景觀丸藝 Verdant Wanderlust｜板橋景觀生態瓶與園藝設計工作室" />
+  <meta name="description" content="景觀丸藝 Verdant Wanderlust｜位於板橋的景觀設計與生態瓶工作室，專注於微型景觀、生態瓶、園藝療癒與商空綠意提案。" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --forest: #1a3320;
-      --forest-soft: #24452b;
+      --forest-2: #24452b;
+      --forest-3: #2f5a39;
       --cream: #f5f0e8;
-      --cream-deep: #ece4d8;
+      --cream-2: #efe7da;
       --gold: #c8a96e;
       --gold-soft: rgba(200, 169, 110, 0.18);
       --text: #1f241f;
-      --muted: #5d665f;
+      --muted: #667067;
       --line: rgba(26, 51, 32, 0.12);
-      --radius-xl: 32px;
-      --radius-lg: 24px;
+      --white: rgba(255,255,255,0.9);
+      --radius-xl: 34px;
+      --radius-lg: 26px;
       --radius-md: 18px;
-      --shadow: 0 24px 80px rgba(22, 35, 23, 0.08);
+      --shadow-soft: 0 24px 60px rgba(18, 30, 20, 0.08);
+      --shadow-card: 0 20px 50px rgba(18, 30, 20, 0.08);
       --max: 1240px;
+      --focus: 0 0 0 3px rgba(200, 169, 110, 0.32);
     }
 
     * { box-sizing: border-box; }
@@ -32,11 +36,11 @@
       margin: 0;
       color: var(--text);
       background:
-        radial-gradient(circle at 20% 20%, rgba(200,169,110,0.04), transparent 30%),
-        radial-gradient(circle at 80% 0%, rgba(26,51,32,0.06), transparent 25%),
+        radial-gradient(circle at 15% 18%, rgba(200,169,110,0.06), transparent 28%),
+        radial-gradient(circle at 88% 2%, rgba(26,51,32,0.08), transparent 22%),
         var(--cream);
-      font-family: "Noto Serif TC", serif;
-      line-height: 1.7;
+      font-family: "Noto Sans TC", "PingFang TC", sans-serif;
+      line-height: 1.75;
       overflow-x: hidden;
       position: relative;
     }
@@ -45,185 +49,204 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      opacity: .08;
-      background-image:
-        radial-gradient(rgba(26,51,32,0.5) 0.6px, transparent 0.7px);
+      background-image: radial-gradient(rgba(26, 51, 32, 0.36) 0.55px, transparent 0.7px);
       background-size: 8px 8px;
+      opacity: .07;
       mix-blend-mode: multiply;
     }
     a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
+    img { display: block; max-width: 100%; }
     .container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
-    .section { padding: 96px 0; }
-    .section-title {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(2.4rem, 5vw, 4.3rem);
-      line-height: 0.98;
-      letter-spacing: 0.02em;
-      margin: 0 0 16px;
-      font-weight: 600;
-    }
+    .section { padding: 104px 0; }
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 12px;
       color: var(--gold);
       text-transform: uppercase;
-      letter-spacing: 0.16em;
-      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      font-size: 0.76rem;
       margin-bottom: 18px;
+      font-family: "Noto Sans TC", sans-serif;
     }
     .eyebrow::before {
       content: "";
       width: 44px;
       height: 1px;
       background: currentColor;
-      opacity: 0.8;
+      opacity: 0.85;
+    }
+    .section-title {
+      margin: 0 0 16px;
+      font-family: "Cormorant Garamond", "Noto Serif TC", serif;
+      font-size: clamp(2.7rem, 5vw, 4.7rem);
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      font-weight: 600;
+      color: var(--forest);
+    }
+    .lead {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 1.02rem;
     }
     .muted { color: var(--muted); }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: none;
+      box-shadow: var(--focus);
+      border-radius: 999px;
+    }
 
     .nav-wrap {
       position: sticky;
       top: 0;
-      z-index: 50;
-      backdrop-filter: blur(14px);
-      background: rgba(245, 240, 232, 0.78);
+      z-index: 60;
+      background: rgba(245, 240, 232, 0.82);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(26, 51, 32, 0.08);
     }
     .nav {
-      height: 84px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
+      min-height: 82px;
     }
-    .logo-main {
+    .brand-mark {
+      display: inline-flex;
+      flex-direction: column;
+    }
+    .brand-en {
       font-family: "Cormorant Garamond", serif;
       font-style: italic;
-      font-size: 2rem;
-      color: var(--forest);
+      font-size: 2.05rem;
       line-height: 1;
+      color: var(--forest);
     }
-    .logo-sub {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--muted);
-      letter-spacing: 0.12em;
+    .brand-zh {
       margin-top: 4px;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      color: var(--muted);
     }
     .nav-links {
       display: flex;
       gap: 24px;
+      flex-wrap: wrap;
       font-size: 0.95rem;
       color: var(--forest);
     }
     .nav-links a {
       position: relative;
       padding-bottom: 4px;
+      cursor: pointer;
     }
     .nav-links a::after {
       content: "";
       position: absolute;
       left: 0;
+      right: 100%;
       bottom: 0;
-      width: 0;
       height: 1px;
       background: var(--forest);
-      transition: width .25s ease;
+      transition: right .24s ease;
     }
-    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after { right: 0; }
 
     .hero {
-      padding: 48px 0 72px;
+      padding: 48px 0 70px;
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 40px;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 44px;
       align-items: center;
-      min-height: calc(100vh - 140px);
+      min-height: calc(100vh - 160px);
     }
-    .hero h1 {
-      font-family: "Cormorant Garamond", serif;
-      font-weight: 600;
-      font-size: clamp(3.3rem, 7vw, 6.4rem);
-      line-height: 0.92;
+    .hero-title {
       margin: 0;
+      font-family: "Cormorant Garamond", "Noto Serif TC", serif;
+      font-size: clamp(3.6rem, 7vw, 6.5rem);
+      line-height: 0.9;
+      letter-spacing: 0.01em;
+      font-weight: 600;
       color: var(--forest);
     }
-    .hero-subtitle {
-      font-size: 1.25rem;
+    .hero-zh {
+      margin-top: 18px;
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.28rem;
+      letter-spacing: 0.22em;
       color: var(--gold);
-      letter-spacing: 0.18em;
-      margin-top: 20px;
     }
     .hero-copy {
       max-width: 560px;
       margin-top: 22px;
-      font-size: 1.03rem;
       color: var(--muted);
+      font-size: 1.02rem;
     }
     .cta-row {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      margin-top: 30px;
+      margin-top: 32px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 170px;
+      min-width: 176px;
       padding: 14px 22px;
       border-radius: 999px;
-      font-size: 0.94rem;
-      transition: all .25s ease;
       border: 1px solid transparent;
+      transition: transform .22s ease, background .22s ease, border-color .22s ease, color .22s ease;
+      cursor: pointer;
+      font-size: 0.95rem;
     }
     .btn-primary {
       background: var(--forest);
       color: var(--cream);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-soft);
     }
     .btn-primary:hover { transform: translateY(-2px); background: #132818; }
     .btn-outline {
-      border-color: rgba(26, 51, 32, 0.24);
+      background: rgba(255,255,255,0.5);
+      border-color: rgba(26, 51, 32, 0.22);
       color: var(--forest);
-      background: rgba(255,255,255,0.42);
     }
-    .btn-outline:hover { border-color: var(--forest); background: rgba(255,255,255,0.75); }
+    .btn-outline:hover { transform: translateY(-2px); border-color: var(--forest); background: rgba(255,255,255,0.78); }
 
     .hero-visual {
       position: relative;
-      min-height: 680px;
-      border-radius: 36px;
+      min-height: 690px;
+      border-radius: 38px;
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 25%, rgba(245,240,232,0.12), transparent 20%),
-        linear-gradient(180deg, #23482c 0%, #1c3823 45%, #152b1a 100%);
-      box-shadow: var(--shadow);
+        radial-gradient(circle at 50% 24%, rgba(255,255,255,0.12), transparent 18%),
+        linear-gradient(180deg, #24472c 0%, #1e3924 45%, #162d1c 100%);
+      box-shadow: var(--shadow-soft);
       isolation: isolate;
     }
-    .hero-visual::before,
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(200,169,110,0.18), transparent 20%),
+        radial-gradient(circle at 16% 80%, rgba(245,240,232,0.10), transparent 24%);
+      pointer-events: none;
+    }
     .hero-visual::after {
       content: "";
       position: absolute;
-      border-radius: 50%;
-      filter: blur(2px);
-    }
-    .hero-visual::before {
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(200,169,110,0.18), transparent 65%);
-      top: -40px;
-      right: -20px;
-    }
-    .hero-visual::after {
-      width: 240px;
-      height: 240px;
-      background: radial-gradient(circle, rgba(245,240,232,0.12), transparent 70%);
-      bottom: 40px;
-      left: -40px;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.12) 0.5px, transparent 0.8px);
+      background-size: 10px 10px;
+      opacity: .05;
+      pointer-events: none;
     }
     .terrarium-scene {
       position: absolute;
@@ -231,37 +254,33 @@
     }
     .leaf {
       position: absolute;
-      background: linear-gradient(180deg, rgba(82,131,92,0.94), rgba(43,90,51,0.96));
+      background: linear-gradient(180deg, rgba(100,149,103,0.96), rgba(44,92,52,0.98));
       border-radius: 100% 0 100% 0;
+      box-shadow: inset 0 -10px 18px rgba(0,0,0,0.12);
       transform-origin: bottom center;
-      box-shadow: inset 0 -8px 14px rgba(0,0,0,0.08);
-      opacity: 0.95;
     }
     .leaf::after {
       content: "";
       position: absolute;
       left: 48%;
       top: 8%;
-      bottom: 10%;
+      bottom: 9%;
       width: 1px;
-      background: rgba(245,240,232,0.3);
+      background: rgba(255,255,255,0.22);
       transform: rotate(6deg);
     }
     .bowl {
       position: absolute;
-      width: 78%;
-      aspect-ratio: 1 / 1;
       left: 50%;
       bottom: 6%;
       transform: translateX(-50%);
+      width: 78%;
+      aspect-ratio: 1 / 1;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 25%, rgba(255,255,255,0.25), rgba(255,255,255,0.08) 28%, rgba(255,255,255,0.03) 44%, rgba(255,255,255,0.08) 62%, rgba(255,255,255,0.02) 78%);
-      border: 1px solid rgba(255,255,255,0.4);
-      box-shadow:
-        inset 0 0 0 1px rgba(255,255,255,0.16),
-        inset 0 -40px 70px rgba(255,255,255,0.04),
-        0 36px 80px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.42);
+      background: radial-gradient(circle at 34% 24%, rgba(255,255,255,0.26), rgba(255,255,255,0.07) 30%, rgba(255,255,255,0.03) 46%, rgba(255,255,255,0.08) 64%, rgba(255,255,255,0.02) 78%);
       overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14), 0 36px 80px rgba(0,0,0,0.22);
     }
     .bowl::before {
       content: "";
@@ -276,11 +295,10 @@
       width: 24%;
       height: 44%;
       top: 8%;
-      left: 20%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.02));
+      left: 18%;
       border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.02));
       transform: rotate(12deg);
-      filter: blur(0.2px);
     }
     .terrain {
       position: absolute;
@@ -288,47 +306,45 @@
       right: 6%;
       bottom: 0;
       height: 50%;
-      background:
-        radial-gradient(circle at 50% 25%, rgba(82,115,71,0.65), transparent 24%),
-        linear-gradient(180deg, #395238 0%, #2f4731 38%, #273729 66%, #201f1a 100%);
       border-radius: 46% 46% 18% 18% / 62% 62% 14% 14%;
+      background: linear-gradient(180deg, #3d553d 0%, #324834 38%, #28372b 68%, #22211d 100%);
     }
     .moss {
       position: absolute;
-      bottom: 18%;
       left: 16%;
+      bottom: 18%;
       width: 62%;
       height: 23%;
       background:
-        radial-gradient(circle at 20% 50%, #7c9a58, transparent 16%),
-        radial-gradient(circle at 46% 38%, #7a9553, transparent 16%),
-        radial-gradient(circle at 62% 52%, #769852, transparent 16%),
-        radial-gradient(circle at 82% 48%, #6f8b48, transparent 14%),
-        linear-gradient(180deg, #688549 0%, #50683a 100%);
+        radial-gradient(circle at 20% 50%, #7b9858, transparent 16%),
+        radial-gradient(circle at 44% 38%, #84a25f, transparent 16%),
+        radial-gradient(circle at 64% 52%, #72924c, transparent 16%),
+        radial-gradient(circle at 82% 48%, #6a8646, transparent 14%),
+        linear-gradient(180deg, #6f8e4e 0%, #556d3b 100%);
       border-radius: 58% 42% 42% 58%;
-      filter: saturate(0.94);
-      opacity: 0.94;
+      opacity: 0.96;
     }
     .stone {
       position: absolute;
-      background: linear-gradient(180deg, #7f7e78, #4e4d48);
+      background: linear-gradient(180deg, #8a897f, #57564f);
       border-radius: 60% 40% 50% 50%;
-      box-shadow: inset -8px -8px 14px rgba(0,0,0,0.18);
+      box-shadow: inset -10px -10px 14px rgba(0,0,0,0.18);
     }
     .root {
       position: absolute;
-      border: 2px solid rgba(96,72,47,0.72);
-      border-color: rgba(96,72,47,0.7) transparent transparent transparent;
+      border: 2px solid rgba(110, 83, 54, 0.75);
+      border-color: rgba(110,83,54,0.7) transparent transparent transparent;
       border-radius: 50%;
-      transform: rotate(10deg);
     }
     .mist {
       position: absolute;
-      inset: auto 10% 12% 10%;
+      left: 12%;
+      right: 12%;
+      bottom: 12%;
       height: 14%;
       background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.14), transparent 60%);
       filter: blur(18px);
-      opacity: 0.55;
+      opacity: 0.56;
     }
 
     .ticker {
@@ -339,16 +355,16 @@
     }
     .ticker-track {
       display: flex;
-      width: max-content;
       gap: 18px;
-      padding: 16px 0;
-      animation: marquee 28s linear infinite;
+      width: max-content;
       white-space: nowrap;
-      font-size: 0.9rem;
+      padding: 16px 0;
+      animation: marquee 30s linear infinite;
+      font-size: 0.88rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
-    .dot { opacity: 0.55; }
+    .dot { opacity: 0.56; }
     @keyframes marquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -362,75 +378,79 @@
     }
     .service-card {
       perspective: 1200px;
-      min-height: 320px;
+      min-height: 340px;
     }
     .service-inner {
       position: relative;
       width: 100%;
-      height: 100%;
-      min-height: 320px;
-      transition: transform .7s ease;
+      min-height: 340px;
       transform-style: preserve-3d;
+      transition: transform .72s ease;
     }
-    .service-card:hover .service-inner { transform: rotateY(180deg); }
+    .service-card:hover .service-inner,
+    .service-card:focus-within .service-inner { transform: rotateY(180deg); }
     .service-face {
       position: absolute;
       inset: 0;
-      backface-visibility: hidden;
+      padding: 30px;
       border-radius: var(--radius-lg);
-      padding: 28px;
+      backface-visibility: hidden;
       border: 1px solid var(--line);
       overflow: hidden;
     }
     .service-front {
-      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.45));
+      background: linear-gradient(180deg, rgba(255,255,255,0.76), rgba(255,255,255,0.5));
+      box-shadow: var(--shadow-card);
     }
     .service-back {
       background: var(--forest);
       color: var(--cream);
       transform: rotateY(180deg);
       border-color: rgba(255,255,255,0.08);
+      box-shadow: var(--shadow-card);
     }
     .service-no {
       font-family: "Cormorant Garamond", serif;
-      font-size: 2.4rem;
+      font-size: 2.5rem;
       color: var(--gold);
-      opacity: 0.85;
+      line-height: 1;
     }
     .service-title {
-      font-family: "Cormorant Garamond", serif;
+      margin: 22px 0 12px;
+      font-family: "Cormorant Garamond", "Noto Serif TC", serif;
       font-size: 2rem;
-      margin: 24px 0 10px;
       line-height: 1;
     }
 
     .philosophy {
+      position: relative;
       background: var(--forest);
       color: var(--cream);
-      position: relative;
       overflow: hidden;
     }
     .philosophy::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 15% 20%, rgba(200,169,110,0.12), transparent 28%);
+      background: radial-gradient(circle at 15% 18%, rgba(200,169,110,0.12), transparent 28%);
       pointer-events: none;
     }
     .philosophy-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 52px;
+      gap: 54px;
       align-items: end;
     }
     .quote {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(2.8rem, 5vw, 5rem);
-      line-height: 0.96;
-      font-style: italic;
-      max-width: 540px;
       margin: 0;
+      max-width: 560px;
+      font-family: "Cormorant Garamond", "Noto Serif TC", serif;
+      font-style: italic;
+      font-size: clamp(3rem, 5vw, 5rem);
+      line-height: 0.98;
+      color: var(--cream);
     }
+    .philosophy-copy { color: rgba(245,240,232,0.8); }
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -438,16 +458,16 @@
       margin-top: 34px;
     }
     .stat {
-      border-top: 1px solid rgba(255,255,255,0.16);
       padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.14);
     }
     .stat strong {
       display: block;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 2.8rem;
-      color: var(--gold);
-      line-height: 1;
       margin-bottom: 6px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.9rem;
+      line-height: 1;
+      color: var(--gold);
     }
 
     .gallery-grid {
@@ -463,25 +483,26 @@
       border-radius: 24px;
       background-size: cover;
       background-position: center;
+      box-shadow: var(--shadow-card);
       min-height: 220px;
-      box-shadow: var(--shadow);
     }
     .gallery-item.tall { grid-row: span 2; }
     .gallery-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, transparent 30%, rgba(8,16,10,0.68) 100%);
       display: flex;
       align-items: end;
       padding: 22px;
+      background: linear-gradient(180deg, transparent 30%, rgba(9,15,10,0.72) 100%);
       color: var(--cream);
       opacity: 0;
-      transition: opacity .3s ease;
+      transition: opacity .28s ease;
     }
-    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-item:hover .gallery-overlay,
+    .gallery-item:focus-within .gallery-overlay { opacity: 1; }
 
     .event-list {
-      margin-top: 28px;
+      margin-top: 26px;
       border-top: 1px solid var(--line);
     }
     .event-row {
@@ -494,20 +515,24 @@
     }
     .event-date {
       font-family: "Cormorant Garamond", serif;
-      font-size: 1.5rem;
+      font-size: 1.62rem;
       color: var(--forest);
+      line-height: 1;
     }
     .tag {
-      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border-radius: 999px;
+      padding: 8px 14px;
       font-size: 0.82rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       border: 1px solid rgba(26, 51, 32, 0.12);
-      background: rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.62);
     }
-    .tag.open { color: #295733; background: rgba(70, 140, 76, 0.08); }
-    .tag.soon { color: #8f6318; background: rgba(200,169,110,0.14); }
+    .tag-open { color: #295733; background: rgba(68, 142, 75, 0.08); }
+    .tag-soon { color: #8f6318; background: rgba(200,169,110,0.14); }
 
     .workshop-grid {
       display: grid;
@@ -516,17 +541,17 @@
       align-items: center;
     }
     .workshop-visual {
-      min-height: 520px;
-      border-radius: 32px;
-      background:
-        linear-gradient(180deg, rgba(26,51,32,0.2), rgba(26,51,32,0.06)),
-        url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1200&q=80') center/cover;
-      box-shadow: var(--shadow);
       position: relative;
+      min-height: 540px;
+      border-radius: 32px;
       overflow: hidden;
+      box-shadow: var(--shadow-card);
+      background:
+        linear-gradient(180deg, rgba(26,51,32,0.2), rgba(26,51,32,0.08)),
+        url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1200&q=80') center/cover;
     }
     .workshop-visual::after {
-      content: "Workshop Experience";
+      content: "植物工作坊 · Workshop Experience";
       position: absolute;
       left: 22px;
       bottom: 20px;
@@ -534,18 +559,17 @@
       border-radius: 999px;
       background: rgba(245,240,232,0.92);
       color: var(--forest);
-      letter-spacing: 0.08em;
       font-size: 0.78rem;
-      text-transform: uppercase;
+      letter-spacing: 0.08em;
     }
     .feature-list {
       display: grid;
       gap: 18px;
-      margin-top: 24px;
+      margin-top: 22px;
     }
     .feature {
       display: grid;
-      grid-template-columns: 40px 1fr;
+      grid-template-columns: 42px 1fr;
       gap: 16px;
       align-items: start;
       padding: 18px 0;
@@ -553,54 +577,62 @@
     }
     .feature:first-child { border-top: 0; }
     .feature-index {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       display: grid;
       place-items: center;
       background: var(--gold-soft);
       color: var(--forest);
       font-size: 0.88rem;
+      font-family: "Noto Sans TC", sans-serif;
     }
 
     .contact {
+      margin-top: 30px;
       background: var(--forest);
       color: var(--cream);
       text-align: center;
-      border-radius: 36px 36px 0 0;
-      margin-top: 28px;
+      border-radius: 38px 38px 0 0;
+    }
+    .contact .section-title { color: var(--cream); }
+    .contact-copy {
+      max-width: 700px;
+      margin: 0 auto;
+      color: rgba(245,240,232,0.74);
     }
     .socials {
       display: flex;
       justify-content: center;
-      gap: 14px;
       flex-wrap: wrap;
-      margin-top: 28px;
+      gap: 14px;
+      margin-top: 30px;
     }
     .socials a {
       padding: 12px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(245,240,232,0.16);
-      color: var(--cream);
+      border: 1px solid rgba(245,240,232,0.14);
       background: rgba(255,255,255,0.04);
-      transition: all .25s ease;
+      transition: transform .22s ease, background .22s ease, border-color .22s ease;
+      cursor: pointer;
     }
-    .socials a:hover {
-      background: rgba(255,255,255,0.08);
-      border-color: rgba(200,169,110,0.44);
+    .socials a:hover,
+    .socials a:focus-visible {
       transform: translateY(-2px);
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(200,169,110,0.46);
     }
 
     footer {
       background: #122317;
-      color: rgba(245,240,232,0.82);
-      padding: 26px 0 16px;
+      color: rgba(245,240,232,0.84);
+      padding: 28px 0 16px;
     }
     .footer-top {
       display: flex;
       justify-content: space-between;
-      gap: 24px;
       align-items: center;
+      gap: 24px;
       flex-wrap: wrap;
     }
     .footer-links {
@@ -616,30 +648,35 @@
       opacity: 0.7;
     }
 
-    @media (max-width: 1080px) {
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media (max-width: 1100px) {
       .hero-grid,
       .philosophy-grid,
       .workshop-grid,
-      .services-grid {
-        grid-template-columns: 1fr;
-      }
-      .services-grid { gap: 18px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: 1fr 1fr; }
       .gallery-item.tall { grid-row: span 1; min-height: 420px; }
-      .stats { grid-template-columns: 1fr; }
       .hero-visual { min-height: 560px; }
     }
     @media (max-width: 760px) {
       .container { width: min(var(--max), calc(100% - 28px)); }
-      .nav { height: auto; padding: 18px 0; flex-direction: column; align-items: flex-start; }
-      .nav-links { flex-wrap: wrap; gap: 12px 16px; }
-      .hero { padding-top: 26px; }
-      .hero-grid { min-height: auto; gap: 28px; }
-      .hero h1 { font-size: 3.5rem; }
+      .nav { min-height: auto; padding: 18px 0; flex-direction: column; align-items: flex-start; }
+      .nav-links { gap: 12px 16px; }
+      .hero { padding-top: 28px; }
+      .hero-grid { min-height: auto; gap: 30px; }
       .hero-visual { min-height: 460px; }
-      .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 220px; }
+      .section { padding: 80px 0; }
+      .gallery-grid { grid-template-columns: 1fr; }
       .event-row { grid-template-columns: 1fr; gap: 10px; }
-      .section { padding: 76px 0; }
       .footer-top { flex-direction: column; align-items: flex-start; }
     }
   </style>
@@ -647,44 +684,45 @@
 <body>
   <div class="nav-wrap">
     <div class="container nav">
-      <a href="#top" aria-label="景觀丸藝 Verdant Wanderlust 首頁">
-        <span class="logo-main">Verdant Wanderlust</span>
-        <span class="logo-sub">景觀丸藝 · Banqiao, Taiwan</span>
+      <a class="brand-mark" href="#top" aria-label="景觀丸藝 Verdant Wanderlust 首頁">
+        <span class="brand-en">Verdant Wanderlust</span>
+        <span class="brand-zh">景觀丸藝 · Banqiao, Taiwan</span>
       </a>
-      <nav class="nav-links">
-        <a href="#services">Services</a>
-        <a href="#philosophy">Philosophy</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#events">Events</a>
-        <a href="#contact">Contact</a>
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="#services">服務項目</a>
+        <a href="#philosophy">品牌理念</a>
+        <a href="#gallery">作品選集</a>
+        <a href="#events">近期活動</a>
+        <a href="#contact">聯絡我們</a>
       </nav>
     </div>
   </div>
 
   <main id="top">
-    <section class="hero">
+    <section class="hero" aria-label="首頁主視覺">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow">Terrarium · Botanical Styling · Slow Craft</div>
-          <h1>The Art of Tiny Worlds</h1>
-          <div class="hero-subtitle">景觀丸藝</div>
+          <div class="eyebrow">Terrarium Studio · Banqiao · Botanical Styling</div>
+          <h1 class="hero-title">The Art of Tiny Worlds</h1>
+          <div class="hero-zh">景觀丸藝</div>
           <p class="hero-copy">
-            在板橋的日常裡，我們以植物、苔蘚、玻璃與時間構築微縮風景。從生態瓶設計到商業空間綠意提案，讓每一座小小世界都保有呼吸感、層次與靜謐的生命力。
+            景觀丸藝是一間位於板橋的景觀設計工作室，專注於微型景觀、生態瓶、園藝療癒與商業空間綠意提案。
+            我們相信，一座小小的玻璃世界，也能承載森林般的呼吸、層次與安定感。
           </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#gallery">Explore the Gallery</a>
-            <a class="btn btn-outline" href="#contact">Book a Consultation</a>
+            <a class="btn btn-primary" href="#gallery">瀏覽作品</a>
+            <a class="btn btn-outline" href="#contact">預約諮詢</a>
           </div>
         </div>
 
         <div class="hero-visual" aria-hidden="true">
           <div class="terrarium-scene">
-            <div class="leaf" style="width:72px;height:210px;left:18%;bottom:41%;transform:rotate(-16deg);"></div>
+            <div class="leaf" style="width:72px;height:214px;left:18%;bottom:41%;transform:rotate(-16deg);"></div>
             <div class="leaf" style="width:64px;height:180px;left:26%;bottom:46%;transform:rotate(-2deg);"></div>
-            <div class="leaf" style="width:82px;height:230px;left:36%;bottom:42%;transform:rotate(10deg);"></div>
+            <div class="leaf" style="width:82px;height:232px;left:36%;bottom:42%;transform:rotate(10deg);"></div>
             <div class="leaf" style="width:60px;height:170px;left:48%;bottom:49%;transform:rotate(18deg);"></div>
             <div class="leaf" style="width:58px;height:160px;left:58%;bottom:44%;transform:rotate(26deg);"></div>
-            <div class="leaf" style="width:70px;height:200px;left:66%;bottom:41%;transform:rotate(38deg);"></div>
+            <div class="leaf" style="width:70px;height:204px;left:66%;bottom:41%;transform:rotate(38deg);"></div>
 
             <div class="bowl">
               <div class="terrain"></div>
@@ -692,7 +730,7 @@
               <div class="stone" style="width:74px;height:58px;left:20%;bottom:18%;"></div>
               <div class="stone" style="width:58px;height:46px;left:59%;bottom:22%;"></div>
               <div class="stone" style="width:42px;height:34px;left:46%;bottom:15%;"></div>
-              <div class="root" style="width:180px;height:84px;left:34%;bottom:28%;"></div>
+              <div class="root" style="width:180px;height:84px;left:34%;bottom:28%;transform:rotate(10deg);"></div>
               <div class="root" style="width:120px;height:56px;left:38%;bottom:24%;transform:rotate(-4deg);"></div>
               <div class="mist"></div>
             </div>
@@ -701,67 +739,67 @@
       </div>
     </section>
 
-    <section class="ticker" aria-label="服務跑馬燈">
+    <section class="ticker" aria-label="服務關鍵字跑馬燈">
       <div class="ticker-track">
-        <span>Terrarium Design</span><span class="dot">•</span>
         <span>景觀生態瓶</span><span class="dot">•</span>
-        <span>Horticultural Therapy</span><span class="dot">•</span>
+        <span>Terrarium Design</span><span class="dot">•</span>
         <span>園藝療癒</span><span class="dot">•</span>
-        <span>Landscape Styling</span><span class="dot">•</span>
+        <span>Horticultural Therapy</span><span class="dot">•</span>
         <span>商空綠化</span><span class="dot">•</span>
-        <span>Botanical Workshops</span><span class="dot">•</span>
-        <span>品牌空間提案</span><span class="dot">•</span>
-        <span>Terrarium Design</span><span class="dot">•</span>
-        <span>景觀生態瓶</span><span class="dot">•</span>
-        <span>Horticultural Therapy</span><span class="dot">•</span>
-        <span>園藝療癒</span><span class="dot">•</span>
         <span>Landscape Styling</span><span class="dot">•</span>
+        <span>植物工作坊</span><span class="dot">•</span>
+        <span>Botanical Workshops</span><span class="dot">•</span>
+        <span>空間提案</span><span class="dot">•</span>
+        <span>景觀生態瓶</span><span class="dot">•</span>
+        <span>Terrarium Design</span><span class="dot">•</span>
+        <span>園藝療癒</span><span class="dot">•</span>
+        <span>Horticultural Therapy</span><span class="dot">•</span>
         <span>商空綠化</span>
       </div>
     </section>
 
     <section class="section" id="services">
       <div class="container">
-        <div class="eyebrow">What We Offer</div>
-        <h2 class="section-title">Designed greenery,<br>scaled to emotion.</h2>
-        <p class="muted">從細膩的瓶中地景，到可長期照顧的空間綠意，我們用植物構築一種更柔軟的生活秩序。</p>
+        <div class="eyebrow">Services</div>
+        <h2 class="section-title">讓植物成為空間裡，<br>最溫柔的秩序。</h2>
+        <p class="lead">我們將自然的尺度縮進玻璃、桌面與商業場域之中，讓觀看不只是欣賞，也是一種被安放的感受。</p>
         <div class="services-grid">
-          <article class="service-card">
+          <article class="service-card" tabindex="0" aria-label="景觀生態瓶設計">
             <div class="service-inner">
               <div class="service-face service-front">
                 <div class="service-no">01</div>
-                <div class="service-title">Terrarium Design</div>
-                <p>客製生態瓶、送禮提案、品牌聯名展示與空間陳列。</p>
+                <div class="service-title">景觀生態瓶設計</div>
+                <p>客製化生態瓶、品牌禮贈、居家陳列與展示型景觀作品，兼顧美感與日常維護。</p>
               </div>
               <div class="service-face service-back">
-                <div class="service-title">Tiny ecosystems, thoughtfully composed.</div>
-                <p>依照空間尺度、光線條件與維護頻率，設計可長期欣賞的微型風景。</p>
+                <div class="service-title">Tiny ecosystems, carefully composed.</div>
+                <p>依照光線、空間尺度與照顧頻率，打造能長時間靜靜陪伴的微型自然場景。</p>
               </div>
             </div>
           </article>
-          <article class="service-card">
+          <article class="service-card" tabindex="0" aria-label="園藝療癒">
             <div class="service-inner">
               <div class="service-face service-front">
                 <div class="service-no">02</div>
-                <div class="service-title">Horticultural Therapy</div>
-                <p>以植物作為感官媒介，設計舒緩、陪伴與互動的療癒工作坊。</p>
+                <div class="service-title">園藝療癒</div>
+                <p>透過植物、土壤、氣味與觸感，設計具有陪伴感與節奏感的療癒型活動體驗。</p>
               </div>
               <div class="service-face service-back">
-                <div class="service-title">A tactile, mindful green practice.</div>
-                <p>適合企業活動、親子共作、長照與教育場域的園藝療育方案。</p>
+                <div class="service-title">A slower, softer way to reconnect.</div>
+                <p>適合企業活動、教育場域、長照單位與親子共作，讓創作過程本身成為療癒。</p>
               </div>
             </div>
           </article>
-          <article class="service-card">
+          <article class="service-card" tabindex="0" aria-label="景觀與商空綠化">
             <div class="service-inner">
               <div class="service-face service-front">
                 <div class="service-no">03</div>
-                <div class="service-title">Landscape & Commercial Greenery</div>
-                <p>商業空間植栽規劃、櫥窗綠化、活動佈置與小型景觀設計。</p>
+                <div class="service-title">景觀與商空綠化</div>
+                <p>商業空間植栽規劃、活動綠意佈置、櫥窗與品牌氛圍塑造，讓植物與場域彼此加分。</p>
               </div>
               <div class="service-face service-back">
                 <div class="service-title">Green styling with spatial sensitivity.</div>
-                <p>讓品牌氛圍、動線與植物之間形成自然且有記憶點的對話。</p>
+                <p>從品牌調性、動線與停留點出發，設計讓人願意多看一眼、慢下來感受的綠意場景。</p>
               </div>
             </div>
           </article>
@@ -772,25 +810,26 @@
     <section class="section philosophy" id="philosophy">
       <div class="container philosophy-grid">
         <div>
-          <p class="quote">“We believe a tiny world can hold the same wonder as a forest — if we learn to look slowly.”</p>
+          <p class="quote">“我們相信，一座小小世界，也能容納如森林般完整的安靜與驚喜。”</p>
         </div>
         <div>
-          <div class="eyebrow">Our Philosophy</div>
-          <p>
-            景觀丸藝相信，植物不是裝飾品，而是一種節奏。每一次創作都從材料、濕度、比例與觀看方式開始，讓作品不只美，而是能在生活裡被慢慢感受。
+          <div class="eyebrow">Philosophy</div>
+          <p class="philosophy-copy">
+            景觀丸藝不是單純做植物作品，而是在材料、比例、濕度與觀看方式之間，尋找剛剛好的平衡。
+            我們希望每一件作品都不只漂亮，而是能在生活中被慢慢看見、慢慢陪伴。
           </p>
           <div class="stats">
             <div class="stat">
               <strong>120+</strong>
-              <span>Terrarium pieces composed</span>
+              <span>完成景觀作品</span>
             </div>
             <div class="stat">
               <strong>18</strong>
-              <span>Workshops & brand events</span>
+              <span>工作坊與品牌合作</span>
             </div>
             <div class="stat">
               <strong>6</strong>
-              <span>Years shaping living displays</span>
+              <span>年植物創作經驗</span>
             </div>
           </div>
         </div>
@@ -799,23 +838,23 @@
 
     <section class="section" id="gallery">
       <div class="container">
-        <div class="eyebrow">Selected Works</div>
-        <h2 class="section-title">A living editorial of glass,<br>moss and light.</h2>
+        <div class="eyebrow">Gallery</div>
+        <h2 class="section-title">玻璃、苔蘚、石與光，<br>編輯成一座會呼吸的作品集。</h2>
         <div class="gallery-grid">
           <figure class="gallery-item tall" style="background-image:url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1200&q=80');">
-            <div class="gallery-overlay"><div><strong>Forest Bowl No. 01</strong><br><span>Terrarium Commission</span></div></div>
+            <div class="gallery-overlay"><div><strong>森林缽景 01</strong><br><span>客製景觀生態瓶</span></div></div>
           </figure>
           <figure class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1463936575829-25148e1db1b8?auto=format&fit=crop&w=1200&q=80');">
-            <div class="gallery-overlay"><div><strong>Moss Study</strong><br><span>Tabletop Landscape</span></div></div>
+            <div class="gallery-overlay"><div><strong>苔面研究</strong><br><span>桌上型微景觀</span></div></div>
           </figure>
           <figure class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=80');">
-            <div class="gallery-overlay"><div><strong>Retail Green Styling</strong><br><span>Seasonal Installation</span></div></div>
+            <div class="gallery-overlay"><div><strong>品牌空間綠化</strong><br><span>商業展示佈置</span></div></div>
           </figure>
           <figure class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1463154545680-d59320fd685d?auto=format&fit=crop&w=1200&q=80');">
-            <div class="gallery-overlay"><div><strong>Therapy Workshop</strong><br><span>Hands-on Session</span></div></div>
+            <div class="gallery-overlay"><div><strong>植物工作坊</strong><br><span>體驗課程紀錄</span></div></div>
           </figure>
           <figure class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=1200&q=80');">
-            <div class="gallery-overlay"><div><strong>Gift Edition</strong><br><span>Custom Botanical Piece</span></div></div>
+            <div class="gallery-overlay"><div><strong>禮贈系列</strong><br><span>客製品牌合作</span></div></div>
           </figure>
         </div>
       </div>
@@ -823,32 +862,32 @@
 
     <section class="section" id="events">
       <div class="container">
-        <div class="eyebrow">Events & Appearances</div>
-        <h2 class="section-title">Where tiny landscapes<br>meet people.</h2>
+        <div class="eyebrow">Events</div>
+        <h2 class="section-title">讓一座微型風景，<br>在真實場域裡與人相遇。</h2>
         <div class="event-list">
           <div class="event-row">
-            <div class="event-date">Apr 20, 2026</div>
+            <div class="event-date">2026 / 04 / 20</div>
             <div>
               <strong>板橋工作室開放日</strong><br>
-              <span class="muted">Verdant Wanderlust Studio · Banqiao</span>
+              <span class="muted">景觀丸藝工作室 · Banqiao Studio</span>
             </div>
-            <span class="tag open">Open for RSVP</span>
+            <span class="tag tag-open">開放報名</span>
           </div>
           <div class="event-row">
-            <div class="event-date">May 04, 2026</div>
+            <div class="event-date">2026 / 05 / 04</div>
             <div>
-              <strong>微型森林工作坊</strong><br>
-              <span class="muted">新北藝文空間合作場</span>
+              <strong>微型森林手作工作坊</strong><br>
+              <span class="muted">新北合作藝文空間</span>
             </div>
-            <span class="tag soon">Coming Soon</span>
+            <span class="tag tag-soon">即將公布</span>
           </div>
           <div class="event-row">
-            <div class="event-date">May 18, 2026</div>
+            <div class="event-date">2026 / 05 / 18</div>
             <div>
-              <strong>商空植栽美學講座</strong><br>
-              <span class="muted">Independent Café Partner Venue</span>
+              <strong>商空綠意美學分享</strong><br>
+              <span class="muted">合作咖啡空間 Partner Venue</span>
             </div>
-            <span class="tag open">Open for RSVP</span>
+            <span class="tag tag-open">開放洽詢</span>
           </div>
         </div>
       </div>
@@ -856,31 +895,31 @@
 
     <section class="section" id="workshop">
       <div class="container workshop-grid">
-        <div class="workshop-visual"></div>
+        <div class="workshop-visual" aria-hidden="true"></div>
         <div>
-          <div class="eyebrow">Workshop Experience</div>
-          <h2 class="section-title">A calm, tactile ritual<br>for teams and communities.</h2>
-          <p class="muted">從材料介紹、結構堆疊，到養護說明，每一場工作坊都重視參與者與植物之間的關係建立，而不只是完成作品。</p>
+          <div class="eyebrow">Workshop</div>
+          <h2 class="section-title">不只是做作品，<br>而是一起完成一段慢下來的時間。</h2>
+          <p class="lead">每場植物工作坊都從觀察與觸感開始，讓參與者在堆疊材料的過程裡，自然進入一種專注而安定的節奏。</p>
           <div class="feature-list">
             <div class="feature">
               <div class="feature-index">01</div>
               <div>
-                <strong>Curated botanical materials</strong>
-                <p class="muted">挑選適合入門與長期照顧的植物、苔蘚、介質與玻璃器皿。</p>
+                <strong>精選植物與材料搭配</strong>
+                <p class="muted">挑選適合入門、易於維護、視覺層次完整的植物、苔蘚與介質組合。</p>
               </div>
             </div>
             <div class="feature">
               <div class="feature-index">02</div>
               <div>
-                <strong>Gentle facilitation flow</strong>
-                <p class="muted">適合品牌活動、教育場合、企業團建與私人包班的節奏設計。</p>
+                <strong>適合品牌活動與團體包班</strong>
+                <p class="muted">可依企業、教育、社群與私人聚會需求調整流程與作品難度。</p>
               </div>
             </div>
             <div class="feature">
               <div class="feature-index">03</div>
               <div>
-                <strong>Take-home care guidance</strong>
-                <p class="muted">提供養護建議與日常觀察重點，讓作品在課後持續生長。</p>
+                <strong>課後養護與照顧建議</strong>
+                <p class="muted">提供簡明照顧說明與觀察重點，讓作品離開課堂後也能穩定成長。</p>
               </div>
             </div>
           </div>
@@ -890,11 +929,9 @@
 
     <section class="section contact" id="contact">
       <div class="container">
-        <div class="eyebrow">Contact & Social</div>
-        <h2 class="section-title">Let’s grow a tiny world<br>for your space.</h2>
-        <p class="muted" style="color: rgba(245,240,232,0.72); max-width: 680px; margin: 0 auto;">
-          若你想訂製生態瓶、規劃品牌綠意視覺，或安排植物工作坊，歡迎透過以下平台與我們聯繫。
-        </p>
+        <div class="eyebrow">Contact</div>
+        <h2 class="section-title">如果你也想把一座小小森林，<br>帶進自己的生活與空間。</h2>
+        <p class="contact-copy">歡迎透過以下平台與景觀丸藝聯繫，無論是客製生態瓶、品牌合作、空間綠化，或工作坊邀約，我們都很樂意聊聊。</p>
         <div class="socials">
           <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href="https://threads.net" target="_blank" rel="noopener noreferrer">Threads</a>
@@ -908,14 +945,14 @@
     <div class="container">
       <div class="footer-top">
         <div>
-          <div class="logo-main" style="font-size:1.6rem; color: var(--cream);">Verdant Wanderlust</div>
-          <div class="logo-sub" style="color: rgba(245,240,232,0.68);">景觀丸藝 · Banqiao, Taiwan</div>
+          <div class="brand-en" style="font-size:1.65rem; color: var(--cream);">Verdant Wanderlust</div>
+          <div class="brand-zh" style="color: rgba(245,240,232,0.68);">景觀丸藝 · Banqiao, Taiwan</div>
         </div>
         <div class="footer-links">
-          <a href="#services">Services</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#events">Events</a>
-          <a href="#contact">Contact</a>
+          <a href="#services">服務項目</a>
+          <a href="#gallery">作品選集</a>
+          <a href="#events">近期活動</a>
+          <a href="#contact">聯絡我們</a>
         </div>
         <div>© 2026 景觀丸藝 Verdant Wanderlust</div>
       </div>
