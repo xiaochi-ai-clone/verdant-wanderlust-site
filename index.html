@@ -10,24 +10,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --forest: #1a3320;
-      --forest-2: #24452b;
-      --forest-3: #2f5a39;
-      --cream: #f5f0e8;
-      --cream-2: #efe7da;
-      --gold: #c8a96e;
-      --gold-soft: rgba(200, 169, 110, 0.18);
-      --text: #1f241f;
-      --muted: #667067;
-      --line: rgba(26, 51, 32, 0.12);
-      --white: rgba(255,255,255,0.9);
+      --forest: #16324f;
+      --forest-2: #21476d;
+      --forest-3: #2f5f8f;
+      --cream: #f4f7fb;
+      --cream-2: #e7eef7;
+      --gold: #7fa9d6;
+      --gold-soft: rgba(127, 169, 214, 0.2);
+      --text: #16212d;
+      --muted: #5f7185;
+      --line: rgba(22, 50, 79, 0.12);
+      --white: rgba(255,255,255,0.92);
       --radius-xl: 34px;
       --radius-lg: 26px;
       --radius-md: 18px;
       --shadow-soft: 0 24px 60px rgba(18, 30, 20, 0.08);
       --shadow-card: 0 20px 50px rgba(18, 30, 20, 0.08);
       --max: 1240px;
-      --focus: 0 0 0 3px rgba(200, 169, 110, 0.32);
+      --focus: 0 0 0 3px rgba(127, 169, 214, 0.34);
     }
 
     * { box-sizing: border-box; }
@@ -36,8 +36,8 @@
       margin: 0;
       color: var(--text);
       background:
-        radial-gradient(circle at 15% 18%, rgba(200,169,110,0.06), transparent 28%),
-        radial-gradient(circle at 88% 2%, rgba(26,51,32,0.08), transparent 22%),
+        radial-gradient(circle at 15% 18%, rgba(127,169,214,0.08), transparent 28%),
+        radial-gradient(circle at 88% 2%, rgba(22,50,79,0.1), transparent 22%),
         var(--cream);
       font-family: "Noto Sans TC", "PingFang TC", sans-serif;
       line-height: 1.75;
@@ -49,7 +49,7 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      background-image: radial-gradient(rgba(26, 51, 32, 0.36) 0.55px, transparent 0.7px);
+      background-image: radial-gradient(rgba(22, 50, 79, 0.28) 0.55px, transparent 0.7px);
       background-size: 8px 8px;
       opacity: .07;
       mix-blend-mode: multiply;
@@ -103,9 +103,9 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(245, 240, 232, 0.82);
+      background: rgba(244, 247, 251, 0.84);
       backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(26, 51, 32, 0.08);
+      border-bottom: 1px solid rgba(22, 50, 79, 0.1);
     }
     .nav {
       display: flex;
@@ -211,10 +211,10 @@
       color: var(--cream);
       box-shadow: var(--shadow-soft);
     }
-    .btn-primary:hover { transform: translateY(-2px); background: #132818; }
+    .btn-primary:hover { transform: translateY(-2px); background: #122a42; }
     .btn-outline {
       background: rgba(255,255,255,0.5);
-      border-color: rgba(26, 51, 32, 0.22);
+      border-color: rgba(22, 50, 79, 0.22);
       color: var(--forest);
     }
     .btn-outline:hover { transform: translateY(-2px); border-color: var(--forest); background: rgba(255,255,255,0.78); }
@@ -528,7 +528,7 @@
       font-size: 0.82rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      border: 1px solid rgba(26, 51, 32, 0.12);
+      border: 1px solid rgba(22, 50, 79, 0.12);
       background: rgba(255,255,255,0.62);
     }
     .tag-open { color: #295733; background: rgba(68, 142, 75, 0.08); }
@@ -547,7 +547,7 @@
       overflow: hidden;
       box-shadow: var(--shadow-card);
       background:
-        linear-gradient(180deg, rgba(26,51,32,0.2), rgba(26,51,32,0.08)),
+        linear-gradient(180deg, rgba(26,51,32,0.2), rgba(22,50,79,0.1)),
         url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1200&q=80') center/cover;
     }
     .workshop-visual::after {
